@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply antialiased overflow-x-hidden;
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+  min-height: 100vh;
+}
+
+/* 3D Button Effect */
+.btn-3d-yellow {
+  @apply bg-[#facc15] hover:bg-[#eab308] text-indigo-950 font-black py-4 rounded-2xl text-xl shadow-[0_6px_0_rgb(161,98,7)] active:translate-y-1 active:shadow-none transition-all;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  @apply bg-white/10 backdrop-blur-md rounded-[32px] border border-white/20 shadow-2xl;
+}
+
+.glass-pill {
+  @apply bg-white/20 backdrop-blur-md border border-white/30 rounded-full;
+}
+
+/* Custom transitions */
+.view-enter { opacity: 0; transform: translateY(10px); }
+.view-enter-active { opacity: 1; transform: translateY(0); transition: opacity 300ms, transform 300ms; }
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }

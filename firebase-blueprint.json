@@ -1,0 +1,23 @@
+{
+  "entities": {
+    "nickname": {
+      "title": "Nickname Submission",
+      "description": "A student's unique nickname submission.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "User's Gmail address" },
+        "nickname": { "type": "string", "description": "The chosen nickname", "format": "maxLength:20" },
+        "displayName": { "type": "string", "description": "User's display name from Google" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["uid", "email", "nickname", "createdAt"]
+    }
+  },
+  "firestore": {
+    "nicknames/{nicknameId}": {
+      "schema": "nickname",
+      "description": "Collection of all student nicknames"
+    }
+  }
+}
